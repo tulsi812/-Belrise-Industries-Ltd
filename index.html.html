@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belrise Industries — Investor Analysis Report 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --ink: #0e1117;
+    --ink2: #2d3245;
+    --muted: #6b7280;
+    --faint: #9ca3af;
+    --border: #e5e7eb;
+    --surface: #f8f8f6;
+    --surface2: #f1f0ec;
+    --accent: #c8511a;
+    --accent2: #e8703a;
+    --green: #156f3f;
+    --green-bg: #ecfdf5;
+    --red: #991b1b;
+    --red-bg: #fef2f2;
+    --amber: #92400e;
+    --amber-bg: #fffbeb;
+    --blue: #1e40af;
+    --blue-bg: #eff6ff;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: #fafaf8;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .report-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 56px 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 180px; height: 180px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .ticker-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+  }
+  .ticker-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  .report-header h1 {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+    max-width: 620px;
+    margin-bottom: 12px;
+  }
+  .report-header h1 em { color: var(--accent2); font-style: italic; }
+  .report-subtitle {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  .header-meta {
+    display: flex; gap: 32px; margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .header-kpi label { color: rgba(255,255,255,0.45); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .header-kpi .val { color: #fff; font-size: 22px; font-weight: 500; font-family: var(--mono); }
+  .header-kpi .sub { color: rgba(255,255,255,0.45); font-size: 11px; margin-top: 1px; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 48px 80px; }
+  .section { margin-top: 56px; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: 26px; font-weight: 400; color: var(--ink);
+  }
+  .section-head .section-num {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--faint); letter-spacing: 0.08em;
+  }
+
+  /* ── METRIC CARDS ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .metric-card .m-label {
+    font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 6px;
+  }
+  .metric-card .m-val {
+    font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--ink);
+  }
+  .metric-card .m-sub {
+    font-size: 11px; color: var(--muted); margin-top: 4px;
+  }
+  .metric-card .m-sub.up { color: var(--green); }
+  .metric-card .m-sub.dn { color: var(--red); }
+  .metric-card .m-sub.nu { color: var(--muted); }
+
+  /* ── CHARTS ── */
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .chart-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .chart-card h3 {
+    font-size: 12px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px;
+  }
+  .chart-wrap { position: relative; height: 200px; }
+  .chart-wrap-tall { position: relative; height: 240px; }
+
+  /* ── BENCHMARK TABLE ── */
+  .bench-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bench-table th {
+    text-align: left; padding: 10px 14px;
+    background: var(--surface2);
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .bench-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink2);
+  }
+  .bench-table tr:last-child td { border-bottom: none; }
+  .bench-table tr.highlight-row td { background: #fff7f4; }
+  .bench-table tr.highlight-row td:first-child { border-left: 3px solid var(--accent); padding-left: 11px; }
+  .bench-table td.num { font-family: var(--mono); font-size: 13px; }
+  .bench-table td.better { color: var(--green); font-family: var(--mono); }
+  .bench-table td.worse { color: var(--red); font-family: var(--mono); }
+  .bench-table td.mid { color: var(--amber); font-family: var(--mono); }
+
+  /* ── VERDICT CARD ── */
+  .verdict-card {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 48px;
+    align-items: center;
+  }
+  .verdict-label {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-bottom: 10px;
+  }
+  .verdict-rating {
+    font-family: var(--serif);
+    font-size: 36px; color: #fff; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .verdict-rating span { color: var(--accent2); }
+  .verdict-body {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px; line-height: 1.75;
+  }
+  .verdict-score-ring {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .ring-container { position: relative; width: 130px; height: 130px; }
+  .ring-container canvas { position: absolute; top: 0; left: 0; }
+  .ring-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ring-inner .score-num {
+    font-family: var(--mono); font-size: 30px; font-weight: 500; color: #fff;
+  }
+  .ring-inner .score-label {
+    font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── SCORE GRID ── */
+  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+  .score-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .score-item .si-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.09em; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .score-item .si-val { font-family: var(--mono); font-size: 18px; color: #fff; }
+  .score-item .si-bar { height: 3px; background: rgba(255,255,255,0.12); border-radius: 2px; margin-top: 8px; }
+  .score-item .si-fill { height: 100%; border-radius: 2px; }
+
+  /* ── FINANCIAL MODEL ── */
+  .model-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .model-table th {
+    text-align: right; padding: 9px 12px;
+    background: var(--ink);
+    color: rgba(255,255,255,0.65);
+    font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .model-table th:first-child { text-align: left; }
+  .model-table td {
+    padding: 9px 12px; text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 12px; color: var(--ink2);
+  }
+  .model-table td:first-child {
+    text-align: left; font-family: var(--sans);
+    color: var(--muted); font-size: 12px;
+  }
+  .model-table tr.section-row td {
+    background: var(--surface);
+    font-weight: 600; color: var(--ink);
+    font-family: var(--sans); font-size: 12px;
+  }
+  .model-table tr.section-row td:not(:first-child) {
+    font-family: var(--mono);
+  }
+  .model-table .hist { color: var(--ink2); }
+  .model-table .proj { color: var(--blue); }
+  .model-table .proj-high { color: var(--green); }
+  .model-table .proj-low { color: var(--red); }
+  .model-table thead tr th.proj-head { background: #1e3a5f; }
+  .model-table thead tr th.hist-head { background: #1c1f2a; }
+
+  /* ── RISK MATRIX ── */
+  .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .risk-card {
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px;
+    background: #fff;
+  }
+  .risk-card .risk-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .risk-badge {
+    font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 3px 8px; border-radius: 3px;
+  }
+  .rb-h { background: var(--red-bg); color: var(--red); }
+  .rb-m { background: var(--amber-bg); color: var(--amber); }
+  .rb-l { background: var(--green-bg); color: var(--green); }
+  .risk-card .risk-title { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .risk-card .risk-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── BAR SEGMENTS ── */
+  .seg-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .seg-label { font-size: 12px; color: var(--muted); width: 160px; flex-shrink: 0; }
+  .seg-track { flex: 1; height: 7px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .seg-fill { height: 100%; border-radius: 4px; }
+  .seg-val { font-family: var(--mono); font-size: 12px; color: var(--ink); width: 44px; text-align: right; }
+
+  /* ── SCENARIO TABLE ── */
+  .scenario-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .scenario-card {
+    border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .sc-head {
+    padding: 14px 18px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .sc-bear .sc-head { background: #fef2f2; color: var(--red); }
+  .sc-base .sc-head { background: var(--blue-bg); color: var(--blue); }
+  .sc-bull .sc-head { background: var(--green-bg); color: var(--green); }
+  .sc-body { padding: 16px 18px; background: #fff; }
+  .sc-price { font-family: var(--mono); font-size: 26px; font-weight: 500; margin-bottom: 4px; }
+  .sc-bear .sc-price { color: var(--red); }
+  .sc-base .sc-price { color: var(--blue); }
+  .sc-bull .sc-price { color: var(--green); }
+  .sc-return { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .sc-assumptions { font-size: 11px; color: var(--muted); line-height: 1.7; }
+  .sc-assumptions span { color: var(--ink); font-weight: 500; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px;
+    width: 1px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-dot {
+    position: absolute; left: -24px; top: 4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--accent);
+  }
+  .tl-year { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 4px; font-weight: 500; }
+  .tl-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .tl-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: #fff7f4;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 13px; color: var(--ink2); line-height: 1.7;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* ── TABS ── */
+  .tab-nav { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+  .tab-btn {
+    padding: 10px 20px; font-size: 12px; font-weight: 500;
+    color: var(--muted); background: none; border: none;
+    border-bottom: 2px solid transparent; cursor: pointer;
+    transition: all 0.15s; margin-bottom: -1px;
+    font-family: var(--sans);
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    padding: 24px 64px;
+    font-size: 11px; color: var(--faint); line-height: 1.7;
+    margin-top: 80px;
+  }
+
+  @media (max-width: 800px) {
+    .report-header { padding: 36px 24px 32px; }
+    .report-header h1 { font-size: 30px; }
+    .page { padding: 0 20px 60px; }
+    .metrics-grid, .chart-grid, .risk-grid, .scenario-grid, .score-grid { grid-template-columns: 1fr 1fr; }
+    .verdict-card { grid-template-columns: 1fr; }
+    .header-meta { flex-wrap: wrap; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<div class="report-header">
+  <div class="ticker-badge">
+    <span class="dot"></span>
+    NSE: BELRISE &nbsp;·&nbsp; BSE: 544405 &nbsp;·&nbsp; CIN: L73100MH1996PLC102827
+  </div>
+  <h1>Belrise Industries<br><em>Investor Analysis</em> Report</h1>
+  <p class="report-subtitle">Automotive Components · Deep-dive for 5-Year Investment Horizon · As of March 2026</p>
+  <div class="header-meta">
+    <div class="header-kpi">
+      <label>CMP (NSE)</label>
+      <div class="val">₹177</div>
+      <div class="sub">~₹16,841 Cr market cap</div>
+    </div>
+    <div class="header-kpi">
+      <label>P/E (TTM)</label>
+      <div class="val">~33x</div>
+      <div class="sub">EPS ₹5.46 (FY25)</div>
+    </div>
+    <div class="header-kpi">
+      <label>52-Week Range</label>
+      <div class="val">₹89–201</div>
+      <div class="sub">Listed May 28, 2025</div>
+    </div>
+    <div class="header-kpi">
+      <label>Investment View</label>
+      <div class="val" style="color:var(--accent2)">BUY*</div>
+      <div class="sub">*Accumulate on dips · 5-yr horizon</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ══════════════════════ SECTION 1 — FINANCIALS ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Financial Performance</h2>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="m-label">Total Revenue (FY25)</div>
+        <div class="m-val">₹82,908M</div>
+        <div class="m-sub up">↑ 10.8% YoY &nbsp;|&nbsp; 15.4% 4-yr CAGR</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">EBITDA (FY25)</div>
+        <div class="m-val">₹10,211M</div>
+        <div class="m-sub up">↑ 10.0% YoY &nbsp;|&nbsp; Margin 12.3%</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">PAT – Consolidated</div>
+        <div class="m-val">₹3,554M</div>
+        <div class="m-sub up">↑ 13.3% YoY &nbsp;|&nbsp; PAT margin 4.3%</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Cash PAT</div>
+        <div class="m-val">₹6,852M</div>
+        <div class="m-sub up">Includes D&amp;A ₹3,298M</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Net Debt / Equity</div>
+        <div class="m-val">1.01x</div>
+        <div class="m-sub up">Improved from 1.04x · IPO paydown ongoing</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">ROCE / ROE</div>
+        <div class="m-val">14.5%</div>
+        <div class="m-sub nu">ROE 14.1% · Stable at mid-teens</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">EPS (FY25)</div>
+        <div class="m-val">₹5.46</div>
+        <div class="m-sub up">vs ₹4.82 prior year (+13%)</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Op. Cash Flow</div>
+        <div class="m-val">₹7,044M</div>
+        <div class="m-sub up">↑ 21% YoY &nbsp;|&nbsp; Strong conversion</div>
+      </div>
+    </div>
+
+    <div class="chart-grid" style="margin-top:20px;">
+      <div class="chart-card">
+        <h3>Revenue Trend (₹ Million)</h3>
+        <div class="chart-wrap"><canvas id="revChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Profitability Trend (%)</h3>
+        <div class="chart-wrap"><canvas id="margChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>PAT vs Cash PAT (₹ Million)</h3>
+        <div class="chart-wrap"><canvas id="patChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Returns & Leverage</h3>
+        <div class="chart-wrap"><canvas id="retChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 2 — REVENUE MIX ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Revenue Mix & Segment Analysis</h2>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>By Vehicle Type (% of Mfg Revenue)</h3>
+        <div style="margin-top:4px;">
+          <div class="seg-row"><span class="seg-label">2-Wheeler + 3-Wheeler</span><div class="seg-track"><div class="seg-fill" style="width:84.83%;background:#1e40af;"></div></div><span class="seg-val">84.8%</span></div>
+          <div class="seg-row"><span class="seg-label">4W Commercial</span><div class="seg-track"><div class="seg-fill" style="width:7.26%;background:#0f6e56;"></div></div><span class="seg-val">7.3%</span></div>
+          <div class="seg-row"><span class="seg-label">4W Passenger</span><div class="seg-track"><div class="seg-fill" style="width:4.43%;background:#c8511a;"></div></div><span class="seg-val">4.4%</span></div>
+          <div class="seg-row"><span class="seg-label">Others (White goods etc)</span><div class="seg-track"><div class="seg-fill" style="width:3.48%;background:#9ca3af;"></div></div><span class="seg-val">3.5%</span></div>
+        </div>
+        <div class="callout" style="margin-top:16px;font-size:12px;">
+          <strong>Key insight:</strong> 4W segments (CV + PV) grew 28% and 44% respectively in FY25. Management targets doubling 4W revenue in 2–2.5 years. Indian 4W component market is 2.7× larger than 2W market — significant headroom.
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Segment YoY Growth Rates (FY25)</h3>
+        <div class="chart-wrap"><canvas id="segChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-grid" style="margin-top:20px;">
+      <div class="chart-card">
+        <h3>Powertrain Mix (% of Mfg Revenue)</h3>
+        <div class="chart-wrap"><canvas id="evChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Revenue by Product Category (%)</h3>
+        <div style="margin-top:4px;">
+          <div class="seg-row"><span class="seg-label">Sheet metal</span><div class="seg-track"><div class="seg-fill" style="width:75.49%;background:#1e40af;"></div></div><span class="seg-val">75.5%</span></div>
+          <div class="seg-row"><span class="seg-label">Trading (steel, metals)</span><div class="seg-track"><div class="seg-fill" style="width:20.5%;background:#9ca3af;"></div></div><span class="seg-val">20.5%</span></div>
+          <div class="seg-row"><span class="seg-label">Polymer components</span><div class="seg-track"><div class="seg-fill" style="width:2.52%;background:#0f6e56;"></div></div><span class="seg-val">2.5%</span></div>
+          <div class="seg-row"><span class="seg-label">Suspension</span><div class="seg-track"><div class="seg-fill" style="width:0.52%;background:#c8511a;"></div></div><span class="seg-val">0.5%</span></div>
+          <div class="seg-row"><span class="seg-label">EV components</span><div class="seg-track"><div class="seg-fill" style="width:0.06%;background:#92400e;"></div></div><span class="seg-val">0.1%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 3 — BENCHMARK ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Peer Benchmark Comparison</h2>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">Belrise (highlighted) vs listed Indian auto-component peers — FY25 / latest available data</p>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Market Cap</th>
+            <th>Revenue (₹Cr)</th>
+            <th>EBITDA Margin</th>
+            <th>PAT Margin</th>
+            <th>P/E (TTM)</th>
+            <th>P/B</th>
+            <th>ROCE</th>
+            <th>D/E</th>
+            <th>Rev CAGR (3Y)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td><strong>Belrise Industries</strong><br><span style="font-size:10px;color:var(--accent);">▶ Focus</span></td>
+            <td class="num">₹16,841 Cr</td>
+            <td class="mid num">8,291 Cr</td>
+            <td class="mid num">12.3%</td>
+            <td class="mid num">4.3%</td>
+            <td class="mid num">~33x</td>
+            <td class="mid num">3.4x</td>
+            <td class="mid num">14.5%</td>
+            <td class="worse num">1.01x</td>
+            <td class="better num">~15%</td>
+          </tr>
+          <tr>
+            <td>Endurance Technologies<br><span style="font-size:10px;color:var(--faint);">2W focused, castings</span></td>
+            <td class="num">₹34,415 Cr</td>
+            <td class="num">~14,300 Cr</td>
+            <td class="better num">~13.0%</td>
+            <td class="better num">~6.1%</td>
+            <td class="worse num">~39x</td>
+            <td class="num">5.5x</td>
+            <td class="better num">~20%</td>
+            <td class="better num">Nil</td>
+            <td class="num">~18%</td>
+          </tr>
+          <tr>
+            <td>UNO Minda<br><span style="font-size:10px;color:var(--faint);">Lighting, switches, wiring</span></td>
+            <td class="num">₹64,408 Cr</td>
+            <td class="num">~20,000 Cr</td>
+            <td class="mid num">~10.7%</td>
+            <td class="mid num">~5.5%</td>
+            <td class="worse num">~57x</td>
+            <td class="worse num">10x</td>
+            <td class="better num">~18%</td>
+            <td class="better num">Low</td>
+            <td class="better num">~20%</td>
+          </tr>
+          <tr>
+            <td>Samvardhana Motherson<br><span style="font-size:10px;color:var(--faint);">Global wiring / mirrors</span></td>
+            <td class="num">₹1,08,394 Cr</td>
+            <td class="num">~2,93,000 Cr</td>
+            <td class="mid num">~8.5%</td>
+            <td class="mid num">~3.6%</td>
+            <td class="mid num">~29x</td>
+            <td class="num">4x</td>
+            <td class="mid num">~14%</td>
+            <td class="worse num">High</td>
+            <td class="mid num">~12%</td>
+          </tr>
+          <tr>
+            <td>Sona BLW Precision<br><span style="font-size:10px;color:var(--faint);">EV-focused gears/motors</span></td>
+            <td class="num">₹33,128 Cr</td>
+            <td class="num">~3,500 Cr</td>
+            <td class="better num">~28%</td>
+            <td class="better num">~17%</td>
+            <td class="worse num">~54x</td>
+            <td class="worse num">9x</td>
+            <td class="better num">~25%</td>
+            <td class="better num">Nil</td>
+            <td class="better num">~22%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:20px;">
+      <strong>Valuation read:</strong> At ~33x P/E, Belrise trades at a meaningful discount to UNO Minda (57x) and Sona BLW (54x), and is broadly in line with Samvardhana Motherson (29x) and Endurance (39x). Its lower EBITDA margin (12.3%) and higher leverage (1.01x D/E) justify some discount. However, the growth rate (15% revenue CAGR) and IPO-driven deleveraging story make the current valuation relatively attractive for a long-term entry.
+    </div>
+
+    <div class="chart-grid" style="margin-top:20px;">
+      <div class="chart-card">
+        <h3>EBITDA Margin Comparison (%)</h3>
+        <div class="chart-wrap"><canvas id="benchMarginChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>P/E Ratio Comparison (TTM)</h3>
+        <div class="chart-wrap"><canvas id="benchPEChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 4 — FINANCIAL MODEL ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>5-Year Financial Model (FY25–FY30E)</h2>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="showTab('base')">Base Case</button>
+      <button class="tab-btn" onclick="showTab('bull')">Bull Case</button>
+      <button class="tab-btn" onclick="showTab('bear')">Bear Case</button>
+    </div>
+
+    <div id="tab-base" class="tab-pane active">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Assumptions: Revenue CAGR ~15%, EBITDA margin expanding to 13.5–14%, debt normalizing with IPO proceeds, 4W segment scaling to ~20% of mfg revenue, exports reaching ~10%.</p>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;overflow:auto;">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;min-width:180px;">Particulars (₹ Mn)</th>
+              <th class="hist-head">FY23A</th><th class="hist-head">FY24A</th><th class="hist-head">FY25A</th>
+              <th class="proj-head">FY26E</th><th class="proj-head">FY27E</th><th class="proj-head">FY28E</th><th class="proj-head">FY29E</th><th class="proj-head">FY30E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row"><td colspan="9">Revenue</td></tr>
+            <tr>
+              <td>Manufacturing Revenue</td>
+              <td class="hist">56,820</td><td class="hist">60,325</td><td class="hist">65,938</td>
+              <td class="proj">73,050</td><td class="proj">83,000</td><td class="proj">95,500</td><td class="proj">1,09,800</td><td class="proj">1,26,300</td>
+            </tr>
+            <tr>
+              <td>Trading Revenue</td>
+              <td class="hist">8,005</td><td class="hist">14,516</td><td class="hist">16,970</td>
+              <td class="proj">18,500</td><td class="proj">20,000</td><td class="proj">21,500</td><td class="proj">23,000</td><td class="proj">24,500</td>
+            </tr>
+            <tr class="section-row">
+              <td><strong>Total Revenue</strong></td>
+              <td>65,825</td><td>74,841</td><td>82,908</td>
+              <td class="proj">91,550</td><td class="proj">1,03,000</td><td class="proj">1,17,000</td><td class="proj">1,32,800</td><td class="proj">1,50,800</td>
+            </tr>
+            <tr><td>YoY Growth</td><td class="hist">—</td><td class="hist">13.7%</td><td class="hist">10.8%</td><td class="proj">10.4%</td><td class="proj">12.5%</td><td class="proj">13.6%</td><td class="proj">13.5%</td><td class="proj">13.5%</td></tr>
+
+            <tr class="section-row"><td colspan="9">Profitability</td></tr>
+            <tr><td>EBITDA Margin</td><td class="hist">13.3%</td><td class="hist">12.4%</td><td class="hist">12.3%</td><td class="proj">12.5%</td><td class="proj">12.8%</td><td class="proj">13.2%</td><td class="proj">13.5%</td><td class="proj">14.0%</td></tr>
+            <tr class="section-row">
+              <td><strong>EBITDA</strong></td>
+              <td>8,755</td><td>9,284</td><td>10,211</td>
+              <td class="proj">11,444</td><td class="proj">13,184</td><td class="proj">15,444</td><td class="proj">17,928</td><td class="proj">21,112</td>
+            </tr>
+            <tr><td>Depreciation</td><td class="hist">3,013</td><td class="hist">3,214</td><td class="hist">3,298</td><td class="proj">3,600</td><td class="proj">3,900</td><td class="proj">4,200</td><td class="proj">4,500</td><td class="proj">4,800</td></tr>
+            <tr><td>EBIT</td><td class="hist">5,742</td><td class="hist">6,070</td><td class="hist">6,913</td><td class="proj">7,844</td><td class="proj">9,284</td><td class="proj">11,244</td><td class="proj">13,428</td><td class="proj">16,312</td></tr>
+            <tr><td>Finance Cost</td><td class="hist">2,487</td><td class="hist">2,902</td><td class="hist">3,074</td><td class="proj">2,400</td><td class="proj">2,000</td><td class="proj">1,800</td><td class="proj">1,600</td><td class="proj">1,400</td></tr>
+            <tr class="section-row">
+              <td><strong>PBT</strong></td>
+              <td>3,255</td><td>3,882</td><td>4,456</td>
+              <td class="proj">5,444</td><td class="proj">7,284</td><td class="proj">9,444</td><td class="proj">11,828</td><td class="proj">14,912</td>
+            </tr>
+            <tr><td>Tax (effective ~22%)</td><td class="hist">617</td><td class="hist">744</td><td class="hist">901</td><td class="proj">1,198</td><td class="proj">1,602</td><td class="proj">2,078</td><td class="proj">2,602</td><td class="proj">3,281</td></tr>
+            <tr class="section-row">
+              <td><strong>PAT</strong></td>
+              <td>2,954</td><td>3,138</td><td>3,554</td>
+              <td class="proj">4,246</td><td class="proj">5,682</td><td class="proj">7,366</td><td class="proj">9,226</td><td class="proj">11,631</td>
+            </tr>
+            <tr><td>PAT Growth</td><td class="hist">—</td><td class="hist">6.2%</td><td class="hist">13.3%</td><td class="proj">19.5%</td><td class="proj">33.8%</td><td class="proj">29.6%</td><td class="proj">25.2%</td><td class="proj">26.1%</td></tr>
+            <tr><td>EPS (₹)</td><td class="hist">4.54</td><td class="hist">4.82</td><td class="hist">5.46</td><td class="proj">6.52</td><td class="proj">8.73</td><td class="proj">11.31</td><td class="proj">14.17</td><td class="proj">17.87</td></tr>
+
+            <tr class="section-row"><td colspan="9">Balance Sheet / Returns</td></tr>
+            <tr><td>Gross Debt (₹ Mn)</td><td class="hist">33,000</td><td class="hist">30,000</td><td class="hist">29,045</td><td class="proj">18,000</td><td class="proj">16,000</td><td class="proj">15,000</td><td class="proj">14,000</td><td class="proj">12,000</td></tr>
+            <tr><td>Net D/E (x)</td><td class="hist">1.11</td><td class="hist">1.04</td><td class="hist">1.01</td><td class="proj">0.65</td><td class="proj">0.50</td><td class="proj">0.40</td><td class="proj">0.30</td><td class="proj">0.20</td></tr>
+            <tr><td>ROCE (%)</td><td class="hist">14.0</td><td class="hist">14.8</td><td class="hist">14.5</td><td class="proj">15.5</td><td class="proj">17.5</td><td class="proj">19.0</td><td class="proj">21.0</td><td class="proj">23.0</td></tr>
+            <tr><td>ROE (%)</td><td class="hist">16.6</td><td class="hist">14.2</td><td class="hist">14.1</td><td class="proj">15.0</td><td class="proj">17.5</td><td class="proj">20.0</td><td class="proj">22.0</td><td class="proj">24.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-bull" class="tab-pane">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Bull assumptions: Revenue CAGR ~18–20%, EBITDA margins expand to 15%+ driven by 4W mix-shift, successful EV component ramp, strong JLR + European export wins, H-One India synergies materialize fully.</p>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;overflow:auto;">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;min-width:180px;">Particulars (₹ Mn)</th>
+              <th class="hist-head">FY25A</th>
+              <th class="proj-head">FY26E</th><th class="proj-head">FY27E</th><th class="proj-head">FY28E</th><th class="proj-head">FY29E</th><th class="proj-head">FY30E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row"><td colspan="7">Bull Case Revenue</td></tr>
+            <tr><td>Total Revenue</td><td class="hist">82,908</td><td class="proj-high">95,000</td><td class="proj-high">1,12,000</td><td class="proj-high">1,32,000</td><td class="proj-high">1,55,000</td><td class="proj-high">1,82,000</td></tr>
+            <tr><td>YoY Growth</td><td class="hist">10.8%</td><td class="proj-high">14.6%</td><td class="proj-high">17.9%</td><td class="proj-high">17.9%</td><td class="proj-high">17.4%</td><td class="proj-high">17.4%</td></tr>
+            <tr><td>EBITDA Margin</td><td class="hist">12.3%</td><td class="proj-high">13.0%</td><td class="proj-high">13.8%</td><td class="proj-high">14.5%</td><td class="proj-high">15.0%</td><td class="proj-high">15.5%</td></tr>
+            <tr class="section-row"><td>EBITDA</td><td>10,211</td><td class="proj-high">12,350</td><td class="proj-high">15,456</td><td class="proj-high">19,140</td><td class="proj-high">23,250</td><td class="proj-high">28,210</td></tr>
+            <tr><td>Finance Cost</td><td class="hist">3,074</td><td class="proj-high">2,200</td><td class="proj-high">1,700</td><td class="proj-high">1,400</td><td class="proj-high">1,100</td><td class="proj-high">900</td></tr>
+            <tr class="section-row"><td>PAT</td><td>3,554</td><td class="proj-high">4,700</td><td class="proj-high">6,800</td><td class="proj-high">9,500</td><td class="proj-high">12,800</td><td class="proj-high">17,000</td></tr>
+            <tr><td>EPS (₹)</td><td class="hist">5.46</td><td class="proj-high">7.22</td><td class="proj-high">10.45</td><td class="proj-high">14.59</td><td class="proj-high">19.66</td><td class="proj-high">26.11</td></tr>
+            <tr><td>Net D/E</td><td class="hist">1.01x</td><td class="proj-high">0.55x</td><td class="proj-high">0.35x</td><td class="proj-high">0.20x</td><td class="proj-high">Nil</td><td class="proj-high">Nil</td></tr>
+            <tr><td>Target P/E (FY30)</td><td></td><td></td><td></td><td></td><td></td><td class="proj-high">28–35x</td></tr>
+            <tr class="section-row"><td><strong>Target Price (FY30, Bull)</strong></td><td></td><td></td><td></td><td></td><td></td><td class="proj-high">₹731–₹914</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-bear" class="tab-pane">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Bear assumptions: 2W industry slowdown, margin compression from raw material costs, acquisitions underperform, exports stall, debt stays elevated, capex cycle delayed.</p>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:10px;overflow:auto;">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;min-width:180px;">Particulars (₹ Mn)</th>
+              <th class="hist-head">FY25A</th>
+              <th class="proj-head">FY26E</th><th class="proj-head">FY27E</th><th class="proj-head">FY28E</th><th class="proj-head">FY29E</th><th class="proj-head">FY30E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row"><td colspan="7">Bear Case Revenue</td></tr>
+            <tr><td>Total Revenue</td><td class="hist">82,908</td><td class="proj-low">86,000</td><td class="proj-low">90,000</td><td class="proj-low">97,000</td><td class="proj-low">1,05,000</td><td class="proj-low">1,14,000</td></tr>
+            <tr><td>YoY Growth</td><td class="hist">10.8%</td><td class="proj-low">3.7%</td><td class="proj-low">4.7%</td><td class="proj-low">7.8%</td><td class="proj-low">8.2%</td><td class="proj-low">8.6%</td></tr>
+            <tr><td>EBITDA Margin</td><td class="hist">12.3%</td><td class="proj-low">11.5%</td><td class="proj-low">11.0%</td><td class="proj-low">11.5%</td><td class="proj-low">12.0%</td><td class="proj-low">12.5%</td></tr>
+            <tr class="section-row"><td>EBITDA</td><td>10,211</td><td class="proj-low">9,890</td><td class="proj-low">9,900</td><td class="proj-low">11,155</td><td class="proj-low">12,600</td><td class="proj-low">14,250</td></tr>
+            <tr><td>Finance Cost</td><td class="hist">3,074</td><td class="proj-low">2,800</td><td class="proj-low">2,600</td><td class="proj-low">2,400</td><td class="proj-low">2,200</td><td class="proj-low">2,000</td></tr>
+            <tr class="section-row"><td>PAT</td><td>3,554</td><td class="proj-low">3,100</td><td class="proj-low">3,200</td><td class="proj-low">4,000</td><td class="proj-low">5,200</td><td class="proj-low">6,800</td></tr>
+            <tr><td>EPS (₹)</td><td class="hist">5.46</td><td class="proj-low">4.76</td><td class="proj-low">4.92</td><td class="proj-low">6.14</td><td class="proj-low">7.99</td><td class="proj-low">10.44</td></tr>
+            <tr><td>Net D/E</td><td class="hist">1.01x</td><td class="proj-low">0.90x</td><td class="proj-low">0.80x</td><td class="proj-low">0.72x</td><td class="proj-low">0.62x</td><td class="proj-low">0.50x</td></tr>
+            <tr><td>Target P/E (FY30)</td><td></td><td></td><td></td><td></td><td></td><td class="proj-low">22–25x</td></tr>
+            <tr class="section-row"><td><strong>Target Price (FY30, Bear)</strong></td><td></td><td></td><td></td><td></td><td></td><td class="proj-low">₹230–₹261</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="chart-grid" style="margin-top:24px;">
+      <div class="chart-card">
+        <h3>EPS Trajectory — 3 Scenarios (₹)</h3>
+        <div class="chart-wrap-tall"><canvas id="epsChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Revenue Trajectory — 3 Scenarios (₹ Bn)</h3>
+        <div class="chart-wrap-tall"><canvas id="revModelChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 5 — SCENARIOS ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Price Target Scenarios (FY30)</h2>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">Target prices based on EPS estimates × appropriate P/E multiples. Current price: ~₹177.</p>
+
+    <div class="scenario-grid">
+      <div class="scenario-card sc-bear">
+        <div class="sc-head">Bear Case (30% probability)</div>
+        <div class="sc-body">
+          <div class="sc-price">₹230–₹261</div>
+          <div class="sc-return">+30–47% over 5 years (~5–8% CAGR)</div>
+          <div class="sc-assumptions">
+            <span>Revenue CAGR:</span> ~7% · Industry slowdown<br>
+            <span>EBITDA Margin:</span> 11.0–12.5%<br>
+            <span>FY30E EPS:</span> ~₹10.44<br>
+            <span>Exit P/E:</span> 22–25x<br>
+            <span>Key risk:</span> 2W volume decline + cost inflation
+          </div>
+        </div>
+      </div>
+      <div class="scenario-card sc-base">
+        <div class="sc-head">Base Case (50% probability)</div>
+        <div class="sc-body">
+          <div class="sc-price">₹446–₹536</div>
+          <div class="sc-return">+152–202% over 5 years (~20–25% CAGR)</div>
+          <div class="sc-assumptions">
+            <span>Revenue CAGR:</span> ~13–15%<br>
+            <span>EBITDA Margin:</span> 13.5–14%<br>
+            <span>FY30E EPS:</span> ~₹17.87<br>
+            <span>Exit P/E:</span> 25–30x<br>
+            <span>Catalyst:</span> Deleveraging + 4W scale-up
+          </div>
+        </div>
+      </div>
+      <div class="scenario-card sc-bull">
+        <div class="sc-head">Bull Case (20% probability)</div>
+        <div class="sc-body">
+          <div class="sc-price">₹731–₹914</div>
+          <div class="sc-return">+313–416% over 5 years (~32–38% CAGR)</div>
+          <div class="sc-assumptions">
+            <span>Revenue CAGR:</span> ~18–20%<br>
+            <span>EBITDA Margin:</span> 15–16%<br>
+            <span>FY30E EPS:</span> ~₹26<br>
+            <span>Exit P/E:</span> 28–35x<br>
+            <span>Catalyst:</span> EV ramp + JLR + Tier-0.5 transition
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <strong>Probability-weighted target (FY30):</strong> (0.30 × ₹245) + (0.50 × ₹491) + (0.20 × ₹822) = <strong>₹482</strong> — implying ~172% upside from CMP of ₹177 over 5 years, or approximately <strong>22% CAGR</strong>. This is an above-average risk-adjusted return for a listed auto-ancillary at current valuations.
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 6 — RISKS ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Risk Analysis</h2>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="risk-head"><span class="risk-badge rb-h">High</span><span class="risk-title">Customer concentration</span></div>
+        <p class="risk-desc">~81% revenue from 2W/3W. Bajaj, Honda, Hero are top customers. Any model discontinuation or OEM volume cuts has outsized impact. Mitigation: 4W diversification underway but still early.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head"><span class="risk-badge rb-h">High</span><span class="risk-title">Leverage & capex cycle</span></div>
+        <p class="risk-desc">Gross debt ₹29,045M, D/E 1.01x. Three new plants + acquisitions create heavy near-term cash demand. Finance costs rose to ₹3,074M in FY25. IPO proceeds (₹16.1B for debt) provide critical relief.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head"><span class="risk-badge rb-m">Medium</span><span class="risk-title">Margin compression history</span></div>
+        <p class="risk-desc">EBITDA margins have declined from 14.0% (FY22) to 12.3% (FY25). Key drivers: trading segment dilution (low-margin steel trading), rising employee costs, and commodity pass-through lags.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head"><span class="risk-badge rb-m">Medium</span><span class="risk-title">Working capital deterioration</span></div>
+        <p class="risk-desc">Debtor days expanded to 70 (vs 60 prior year). Inventory up to 42 days. Current ratio fell from 1.52x to 1.34x. Capex-driven negative free cash flow in FY25 (OCF ₹7.0B vs investing ₹9.8B).</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head"><span class="risk-badge rb-m">Medium</span><span class="risk-title">Acquisition integration risk</span></div>
+        <p class="risk-desc">H-One India (Japanese high-tensile steel) and Mag Filters acquired simultaneously in FY25. Japanese manufacturing culture integration is complex. Early signs: H-One merger with Belrise approved in principle.</p>
+      </div>
+      <div class="risk-card">
+        <div class="risk-head"><span class="risk-badge rb-l">Low–Med</span><span class="risk-title">EV transition disruption</span></div>
+        <p class="risk-desc">73% of portfolio is powertrain-agnostic — strong natural hedge. Proprietary EV components (motors, controllers, hub motors) are being developed in-house. EV revenue still minimal today at &lt;0.1% of sales.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 7 — CATALYSTS ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <h2>Growth Catalysts & Timeline</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Q1 FY26 (Underway)</div>
+            <div class="tl-title">Chennai plant commences operations</div>
+            <div class="tl-desc">New 2W + 4W OEM manufacturing facility near customer plants in Tamil Nadu. Contributes to FY26 revenue uplift.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Q3 FY26</div>
+            <div class="tl-title">Bhiwadi (Rajasthan) facility goes live</div>
+            <div class="tl-desc">Proximity to Bhiwadi OEM cluster (2W + PV). H-One India's facility here already integrated. Boosts capacity utilization to 75%+.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">FY26–FY27</div>
+            <div class="tl-title">Debt normalization from IPO proceeds</div>
+            <div class="tl-desc">₹16.1B earmarked for debt repayment. Finance costs expected to fall from ₹3.1B to ~₹2B by FY27, directly boosting PAT by ~₹1B+.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">FY26–FY27</div>
+            <div class="tl-title">JLR + European OEM export ramp</div>
+            <div class="tl-desc">60 additional components secured with JLR for export. Steering column supply to European OEM ongoing. Target: exports 10%+ of mfg revenue vs 5.8% today.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">FY27–FY28</div>
+            <div class="tl-title">4W segment revenue doubles</div>
+            <div class="tl-desc">Management targets doubling 4W revenue (from ~₹7.7B to ₹15B+) in 2–2.5 years. Cross-car beams, filtration systems, high-tensile steel parts are key growth vectors.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">FY28–FY30</div>
+            <div class="tl-title">EV component revenue ramp</div>
+            <div class="tl-desc">Hub motors, motor controllers, chargers, cross-car beams for EVs. Pune hub-motor plant in testing phase. Potential to become a meaningful revenue stream given content-per-EV is higher.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chart-card" style="margin-bottom:16px;">
+          <h3>Capacity Utilization Forecast (%)</h3>
+          <div class="chart-wrap"><canvas id="capChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>4W Revenue Mix Progression (%)</h3>
+          <div class="chart-wrap"><canvas id="fourwChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SECTION 8 — VERDICT ══════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <h2>Investment Verdict</h2>
+    </div>
+
+    <div class="verdict-card">
+      <div>
+        <div class="verdict-label">Analyst View · 5-Year Horizon</div>
+        <div class="verdict-rating">Accumulate on <span>dips</span><br>below ₹160–170</div>
+        <p class="verdict-body">
+          Belrise is a <em>structurally well-positioned</em> mid-cap auto-ancillary at an inflection point. The IPO-driven deleveraging story is real: finance costs should fall by ₹1B+ annually from FY27, directly converting to PAT growth even without revenue upside. The 4W diversification (targeting 20%+ of revenue by FY28), growing exports, and 73% powertrain-agnostic portfolio provide multiple growth levers simultaneously.
+          <br><br>
+          At ~33x P/E vs UNO Minda at 57x and Sona BLW at 54x, the valuation is reasonable — not cheap, but not extended — for a company with a 15%+ revenue CAGR and improving return ratios. The key risk to monitor is margin recovery: if EBITDA margins don't expand from 12.3% toward 14% by FY28, the thesis weakens materially.
+          <br><br>
+          <strong>For a 5-year investor</strong>, the base-case probability-weighted return of ~22% CAGR is attractive. Preferred entry: ₹155–170 range (20–30x forward P/E on FY26E EPS of ₹6.5) or on any market-wide correction.
+        </p>
+        <div class="score-grid">
+          <div class="score-item">
+            <div class="si-label">Business quality</div>
+            <div class="si-val">7 / 10</div>
+            <div class="si-bar"><div class="si-fill" style="width:70%;background:var(--accent2);"></div></div>
+          </div>
+          <div class="score-item">
+            <div class="si-label">Growth visibility</div>
+            <div class="si-val">8 / 10</div>
+            <div class="si-bar"><div class="si-fill" style="width:80%;background:#4ade80;"></div></div>
+          </div>
+          <div class="score-item">
+            <div class="si-label">Valuation comfort</div>
+            <div class="si-val">7 / 10</div>
+            <div class="si-bar"><div class="si-fill" style="width:70%;background:var(--accent2);"></div></div>
+          </div>
+          <div class="score-item">
+            <div class="si-label">Risk profile</div>
+            <div class="si-val">5 / 10</div>
+            <div class="si-bar"><div class="si-fill" style="width:50%;background:#f59e0b;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="verdict-score-ring">
+        <div class="ring-container">
+          <canvas id="scoreRing" width="130" height="130"></canvas>
+          <div class="ring-inner">
+            <div class="score-num">6.8</div>
+            <div class="score-label">Overall score</div>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px;">Conviction level</div>
+          <div style="font-size:18px;color:var(--accent2);font-family:var(--serif);">Moderate–High</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:8px;line-height:1.6;">Entry: ₹155–170<br>Target: ₹450–500 (FY30E)<br>Stop-loss: ₹130</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding:20px 24px;background:var(--amber-bg);border:1px solid #fcd34d;border-radius:8px;font-size:12px;color:var(--amber);line-height:1.7;">
+      <strong>⚠ Disclaimer:</strong> This report is for informational and educational purposes only. It does not constitute financial advice, a solicitation, or a recommendation to buy or sell any security. Projections and financial models are based on publicly available data from Belrise Industries' Annual Report 2024-25 and market data as of March 2026. All estimates involve assumptions that may not materialize. Investors should conduct their own due diligence and consult a SEBI-registered investment advisor before making any investment decision. Past performance is not indicative of future results.
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+<div class="report-footer">
+  <strong>Data sources:</strong> Belrise Industries Annual Report 2024-25 · NSE/BSE market data (March 2026) · Yahoo Finance · Screener.in · Tickertape.in · Peer data from public filings.<br>
+  <strong>Model assumptions:</strong> All projections are illustrative base/bull/bear scenarios. They are NOT analyst consensus estimates. Financial models carry inherent uncertainty.<br>
+  Report generated: March 2026 · For investor education purposes only.
+</div>
+
+<script>
+// ── helpers ──
+const labels4 = ['FY22','FY23','FY24','FY25'];
+const years6 = ['FY25A','FY26E','FY27E','FY28E','FY29E','FY30E'];
+const gridC = 'rgba(0,0,0,0.06)';
+const muted = '#9ca3af';
+const baseOpts = (title) => ({
+  responsive:true, maintainAspectRatio:false,
+  plugins:{ legend:{ display:false }, title:{ display:false } },
+  scales:{
+    x:{ grid:{color:gridC}, ticks:{color:muted,font:{size:11}} },
+    y:{ grid:{color:gridC}, ticks:{color:muted,font:{size:11}} }
+  }
+});
+
+// ── Revenue chart ──
+new Chart(document.getElementById('revChart'), {
+  type:'bar',
+  data:{ labels:labels4, datasets:[{
+    data:[65825,74841,82908,91550], label:'Revenue',
+    backgroundColor:['#c7d7f0','#93b4e4','#5a8fd8','#1e40af'],
+    borderRadius:4, borderSkipped:false
+  }]},
+  options:{...baseOpts(), responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>'₹'+(v/1000).toFixed(0)+'B'}}
+    }
+  }
+});
+
+// ── Margin chart ──
+new Chart(document.getElementById('margChart'), {
+  type:'line',
+  data:{ labels:labels4, datasets:[
+    { label:'EBITDA %', data:[13.3,12.4,12.3,12.5], borderColor:'#1e40af', backgroundColor:'rgba(30,64,175,0.08)', fill:true, tension:0.3, pointRadius:4 },
+    { label:'PAT %', data:[4.8,4.2,4.3,4.6], borderColor:'#c8511a', backgroundColor:'rgba(200,81,26,0.08)', fill:true, tension:0.3, pointRadius:4 },
+    { label:'ROCE %', data:[14.0,14.8,14.5,15.5], borderColor:'#156f3f', backgroundColor:'rgba(21,111,63,0.06)', fill:true, tension:0.3, pointRadius:4 }
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#6b7280',font:{size:10},boxWidth:10,padding:12}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>v+'%'},min:0,max:20}
+    }
+  }
+});
+
+// ── PAT chart ──
+new Chart(document.getElementById('patChart'), {
+  type:'bar',
+  data:{ labels:labels4, datasets:[
+    {label:'PAT', data:[2954,3138,3554,4246], backgroundColor:'#1e40af', borderRadius:3},
+    {label:'Cash PAT', data:[6204,6352,6852,7800], backgroundColor:'#93b4e4', borderRadius:3}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#6b7280',font:{size:10},boxWidth:10,padding:12}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>'₹'+(v/1000).toFixed(1)+'B'}}
+    }
+  }
+});
+
+// ── Returns chart ──
+new Chart(document.getElementById('retChart'), {
+  type:'line',
+  data:{ labels:labels4, datasets:[
+    {label:'ROE %', data:[16.6,14.2,14.1,15.0], borderColor:'#156f3f', tension:0.3, pointRadius:4},
+    {label:'ROCE %', data:[14.0,14.8,14.5,15.5], borderColor:'#1e40af', tension:0.3, pointRadius:4},
+    {label:'Net D/E (x) ×10', data:[11.1,10.4,10.1,6.5], borderColor:'#c8511a', tension:0.3, pointRadius:4, borderDash:[5,3]}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#6b7280',font:{size:10},boxWidth:10,padding:10}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11}},min:0,max:20}
+    }
+  }
+});
+
+// ── Segment growth ──
+new Chart(document.getElementById('segChart'), {
+  type:'bar',
+  data:{
+    labels:['2W','3W','4W Passenger','4W Commercial','Others'],
+    datasets:[{
+      label:'YoY Growth FY25 (%)',
+      data:[13.1,44,10.2,28,8],
+      backgroundColor:['#1e40af','#156f3f','#c8511a','#0f6e56','#9ca3af'],
+      borderRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>v+'%'}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}}
+    }
+  }
+});
+
+// ── EV mix ──
+new Chart(document.getElementById('evChart'), {
+  type:'doughnut',
+  data:{
+    labels:['Powertrain-agnostic','ICE specific'],
+    datasets:[{
+      data:[73.2,26.8],
+      backgroundColor:['#1e40af','#e5e7eb'],
+      borderWidth:0,
+      hoverOffset:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    cutout:'68%',
+    plugins:{
+      legend:{display:true,position:'bottom',labels:{color:'#6b7280',font:{size:11},boxWidth:10,padding:16}},
+      tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+'%'}}
+    }
+  }
+});
+
+// ── Benchmark Margin ──
+new Chart(document.getElementById('benchMarginChart'), {
+  type:'bar',
+  data:{
+    labels:['Sona BLW','Belrise','Endurance','Uno Minda','Motherson'],
+    datasets:[{
+      data:[28,12.3,13.0,10.7,8.5],
+      backgroundColor:['#c7d7f0','#c8511a','#c7d7f0','#c7d7f0','#c7d7f0'],
+      borderRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:10}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>v+'%'},max:32}
+    }
+  }
+});
+
+// ── Benchmark PE ──
+new Chart(document.getElementById('benchPEChart'), {
+  type:'bar',
+  data:{
+    labels:['Sona BLW','Uno Minda','Endurance','Belrise','Motherson'],
+    datasets:[{
+      data:[54,57,39,33,29],
+      backgroundColor:['#c7d7f0','#c7d7f0','#c7d7f0','#c8511a','#c7d7f0'],
+      borderRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:10}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>v+'x'},max:65}
+    }
+  }
+});
+
+// ── EPS Scenarios ──
+new Chart(document.getElementById('epsChart'), {
+  type:'line',
+  data:{
+    labels:years6,
+    datasets:[
+      {label:'Bull', data:[5.46,7.22,10.45,14.59,19.66,26.11], borderColor:'#156f3f', tension:0.3, pointRadius:3, borderWidth:2},
+      {label:'Base', data:[5.46,6.52,8.73,11.31,14.17,17.87], borderColor:'#1e40af', tension:0.3, pointRadius:3, borderWidth:2},
+      {label:'Bear', data:[5.46,4.76,4.92,6.14,7.99,10.44], borderColor:'#991b1b', tension:0.3, pointRadius:3, borderWidth:2, borderDash:[5,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#6b7280',font:{size:10},boxWidth:10,padding:12}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>'₹'+v}}
+    }
+  }
+});
+
+// ── Revenue Scenarios ──
+new Chart(document.getElementById('revModelChart'), {
+  type:'line',
+  data:{
+    labels:years6,
+    datasets:[
+      {label:'Bull', data:[82.9,95,112,132,155,182], borderColor:'#156f3f', tension:0.3, pointRadius:3, borderWidth:2},
+      {label:'Base', data:[82.9,91.6,103,117,133,151], borderColor:'#1e40af', tension:0.3, pointRadius:3, borderWidth:2},
+      {label:'Bear', data:[82.9,86,90,97,105,114], borderColor:'#991b1b', tension:0.3, pointRadius:3, borderWidth:2, borderDash:[5,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#6b7280',font:{size:10},boxWidth:10,padding:12}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>'₹'+v+'Bn'}}
+    }
+  }
+});
+
+// ── Capacity Utilization ──
+new Chart(document.getElementById('capChart'), {
+  type:'line',
+  data:{
+    labels:['FY25','FY26E','FY27E','FY28E','FY29E','FY30E'],
+    datasets:[{
+      data:[64,70,75,80,84,87],
+      borderColor:'#1e40af', backgroundColor:'rgba(30,64,175,0.08)',
+      fill:true, tension:0.3, pointRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}}},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>v+'%'},min:50,max:100}
+    }
+  }
+});
+
+// ── 4W Mix Progression ──
+new Chart(document.getElementById('fourwChart'), {
+  type:'bar',
+  data:{
+    labels:['FY25','FY26E','FY27E','FY28E','FY29E','FY30E'],
+    datasets:[
+      {label:'2W+3W', data:[84.8,81,78,74,70,66], backgroundColor:'#1e40af', borderRadius:[4,4,0,0]},
+      {label:'4W', data:[11.7,15,17,21,25,29], backgroundColor:'#c8511a', borderRadius:[4,4,0,0]},
+      {label:'Others', data:[3.5,4,5,5,5,5], backgroundColor:'#e5e7eb', borderRadius:[4,4,0,0]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:true,labels:{color:'#6b7280',font:{size:10},boxWidth:10,padding:10}}},
+    scales:{
+      x:{grid:{color:gridC},ticks:{color:muted,font:{size:11}},stacked:true},
+      y:{grid:{color:gridC},ticks:{color:muted,font:{size:11},callback:v=>v+'%'},stacked:true,max:105}
+    }
+  }
+});
+
+// ── Score Ring ──
+(function(){
+  const canvas = document.getElementById('scoreRing');
+  const ctx = canvas.getContext('2d');
+  const cx = 65, cy = 65, r = 50, lw = 10;
+  const score = 6.8, total = 10;
+  const startAngle = -Math.PI/2;
+  const endAngle = startAngle + (score/total)*2*Math.PI;
+  ctx.clearRect(0,0,130,130);
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=lw; ctx.stroke();
+  const grad = ctx.createLinearGradient(15,65,115,65);
+  grad.addColorStop(0,'#e8703a'); grad.addColorStop(1,'#f59e0b');
+  ctx.beginPath(); ctx.arc(cx,cy,r,startAngle,endAngle);
+  ctx.strokeStyle=grad; ctx.lineWidth=lw; ctx.lineCap='round'; ctx.stroke();
+})();
+
+// ── Tabs ──
+function showTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
